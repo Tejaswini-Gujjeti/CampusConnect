@@ -1,0 +1,335 @@
+
+.register-page {
+  grid-template-columns: 43% 57%;
+  align-items: start;
+  overflow: visible;
+}
+
+/* Branding panel */
+
+.register-left {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 32px 9%;
+}
+
+.register-left .auth-hero h1 {
+  font-size: clamp(38px, 4.5vw, 60px);
+  margin: 20px 0 16px;
+}
+
+.register-left .auth-hero > p {
+  font-size: 14px;
+}
+
+/* Registration form */
+
+.register-right {
+  min-height: 100vh;
+  padding: 32px 8%;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 620px;
+  animation: registerAppear 0.65s ease both;
+}
+
+.register-container .login-heading {
+  margin-bottom: 25px;
+}
+
+.register-container .login-heading h2 {
+  font-size: 32px;
+  margin-top: 9px;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 17px;
+}
+
+.register-full-width {
+  grid-column: 1 / -1;
+}
+
+.register-container .auth-field {
+  margin-bottom: 17px;
+  min-width: 0;
+}
+
+.register-container .auth-input-wrapper {
+  height: 46px;
+  padding: 0 12px;
+}
+
+.register-container .auth-input-wrapper svg {
+  flex-shrink: 0;
+}
+
+.register-container .auth-input-wrapper input {
+  min-width: 0;
+}
+
+.register-container .auth-field label {
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.register-container .auth-input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.register-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding-bottom: 10px;
+  margin: 8px 0 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.register-button {
+  margin-top: 7px;
+  height: 49px;
+}
+
+.register-container .login-bottom {
+  margin-top: 20px;
+}
+
+.register-copyright {
+  text-align: center;
+  color: #aaa8b8;
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+/* Animated visual */
+
+.register-visual {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 20px auto;
+  display: grid;
+  place-items: center;
+}
+
+.visual-orbit {
+  position: absolute;
+  border: 1px dashed #ffffff45;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 170px;
+  height: 170px;
+  animation: orbitSpin 25s linear infinite;
+}
+
+.orbit-two {
+  width: 235px;
+  height: 235px;
+  animation: orbitSpin 35s linear infinite reverse;
+}
+
+.visual-center {
+  width: 108px;
+  height: 108px;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    145deg,
+    #ffffff40,
+    #ffffff12
+  );
+  border: 1px solid #ffffff45;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 40px #30207340;
+  animation: visualFloat 5s ease-in-out infinite;
+}
+
+.floating-icon {
+  width: 51px;
+  height: 51px;
+  position: absolute;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: #ffffff24;
+  border: 1px solid #ffffff40;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px #30207325;
+  animation: visualFloat 4s ease-in-out infinite;
+}
+
+.floating-book {
+  top: 8px;
+  left: 35px;
+}
+
+.floating-users {
+  top: 40px;
+  right: 3px;
+  animation-delay: -1s;
+}
+
+.floating-heart {
+  bottom: 10px;
+  right: 35px;
+  animation-delay: -2s;
+}
+
+.floating-shield {
+  bottom: 40px;
+  left: 0;
+  animation-delay: -3s;
+}
+
+.register-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.register-benefits span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #f0edff;
+  background: #ffffff14;
+  border: 1px solid #ffffff25;
+  padding: 8px 10px;
+  border-radius: 20px;
+}
+
+/* Animations */
+
+.spinner {
+  animation: orbitSpin 0.8s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes visualFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes registerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .register-visual {
+    transform: scale(0.8);
+    margin: -10px auto;
+  }
+
+  .register-left {
+    padding-block: 25px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .register-right {
+    padding: 30px 5%;
+  }
+
+  .register-grid {
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .register-left {
+    position: relative;
+    height: auto;
+    min-height: 280px;
+    padding: 25px 7%;
+  }
+
+  .register-left .auth-hero {
+    margin: 30px 0 15px;
+  }
+
+  .register-visual,
+  .register-benefits {
+    display: none;
+  }
+
+  .register-right {
+    min-height: auto;
+    padding: 35px 7%;
+  }
+}
+
+@media (max-width: 540px) {
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-container .login-heading h2 {
+    font-size: 27px;
+  }
+
+  .register-container .auth-input-wrapper {
+    height: 49px;
+  }
+
+  .register-left .auth-hero h1 {
+    font-size: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-page *,
+  .register-page *::before,
+  .register-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
